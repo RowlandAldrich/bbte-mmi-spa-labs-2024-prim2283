@@ -57,3 +57,21 @@ function drawShape(context: CanvasRenderingContext2D, shape: Shape) {
       console.error('Unknowsn shape!');
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('drawBtn').addEventListener('click', () => {
+    const jsonInput = (document.getElementById('textarea') as HTMLTextAreaElement).value;
+    const canvas = document.getElementById('canvas') as HTMLCanvasElement;
+    const context = canvas.getContext('2d');
+
+    if (context) {
+      try {
+        const shape: Shape = JSON.parse(jsonInput);
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        drawShape(context, shape);
+      } catch (error) {
+        console.error('Error in parsing JSON data', error);
+      }
+    }
+  });
+});
