@@ -5,14 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shape Drawer</title>
-    <script src="L1_prim2283.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <script src="../dist/L1_prim2283.js"></script>
 </head>
 
 <body>
-    <textarea id="textarea" rows="10"
-        cols="30">{"type": "circle", "center": {"x": 100, "y": 100}, "radius": 50}</textarea>
-    <button id="drawBtn">Draw</button>
-    <canvas id="canvas" width="400" height="400"></canvas>
+    <h1>Shape Drawer</h3>
+        <p>Examples for JSON input</p>
+        <div id="examplesDiv">
+            <div id="circleExampleDiv">
+                <label>Circle: {"type": "circle", "center": {"x": 100, "y": 100}, "radius": 50}</label>
+            </div>
+            <div id="squareExampleDiv">
+                <label>Sqaure: {"type": "square", "topLeft": {"x": 100, "y": 100}, "length": 50}</label>
+            </div>
+            <div id="rectangleExampleDiv">
+                <label>Rectangle: {"type": "rectangle", "topLeft": {"x": 100, "y": 100}, "width": 70, "height":
+                    50}</label>
+            </div>
+
+        </div>
+        <textarea id="textarea" rows="10" cols="30" placeholder="type here..."></textarea>
+        <button id="drawBtn">Draw</button>
+        <canvas id="canvas" width="500" height="500"></canvas>
 </body>
 
 </html>

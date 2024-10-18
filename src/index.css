@@ -1,0 +1,30 @@
+h1, p {
+    text-align: center;
+}
+
+#examplesDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    width: 800px;
+    height: 200px;
+    margin-left: 550px;
+}
+
+#circleExampleDiv, #squareExampleDiv, #rectangleExampleDiv {
+    width: 200px;  
+    height: 100px; 
+    border: 2px solid black;
+    border-radius: 10px;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+#canvas {
+    margin-top: 10px;
+    margin-left: 400px;
+    border: 5px solid rgba(0, 0, 0, 0.616);
+    border-radius: 10px;
+}
