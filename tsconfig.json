@@ -5,8 +5,8 @@
       "DOM",
       "ESNext"
     ],
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "module": "Preserve",
+    "moduleResolution": "bundler",
     "rootDir": "src",
     "outDir": "dist",
     "esModuleInterop": true
