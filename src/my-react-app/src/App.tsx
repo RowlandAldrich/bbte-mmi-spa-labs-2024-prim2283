@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
+
 import './App.css';
 import SetupGame from './SetupGame';
 import GameBoard from './GameBoard';
