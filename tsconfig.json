@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "jsx": "react",
+    "types": ["vite/client", "react", "react-dom"],
     "target": "esnext",
     "lib": [
       "DOM",
