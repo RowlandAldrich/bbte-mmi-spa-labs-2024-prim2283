@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import './App.css';
 import SetupGame from './SetupGame';
 import GameBoard from './GameBoard';
+import './app.css';
 
 function App() {
   const [gameStarted, setGameStarted] = useState(false);
