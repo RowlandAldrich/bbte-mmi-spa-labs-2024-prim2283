@@ -15,7 +15,7 @@ export interface Tour {
   price: number;
 }
 
-export const createCar = async (tour: Omit<Tour, 'id'>): Promise<Tour> => {
+export const createTour = async (tour: Omit<Tour, 'id'>): Promise<Tour> => {
   const response = await api.post('/tours', tour);
   return response.data;
 };
