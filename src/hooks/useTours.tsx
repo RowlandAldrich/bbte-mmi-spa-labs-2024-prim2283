@@ -8,10 +8,11 @@ export const useTours = () => {
   });
 };
 
-export const useTour = (id: number) => {
+export const useTour = (id: number, options?: { enabled?: boolean }) => {
   return useQuery({
     queryKey: ['tour', id],
     queryFn: () => getTourById(id),
+    enabled: options?.enabled !== false,
   });
 };
 
