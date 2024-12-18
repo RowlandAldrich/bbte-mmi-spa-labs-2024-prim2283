@@ -1,0 +1,11 @@
+.cards-Container {
+    justify-content: center;
+    text-align: center;
+    background: transparent;
+    backdrop-filter: blur(30px);
+    border: 2px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 14px 0;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+  }

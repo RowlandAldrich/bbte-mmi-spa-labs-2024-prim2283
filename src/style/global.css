@@ -1,0 +1,5 @@
+body {
+    background: linear-gradient(to right, #727990, #252f61);
+    animation: gradient-animation 10s ease infinite;
+}
+

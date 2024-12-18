@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card, CardActionArea, CardContent, Typography } from '@mui/material';
+import './TourCard.css';
 
 interface TourCardProps {
   id: number;
@@ -23,18 +24,7 @@ function TourCard({
   onClick,
 }: TourCardProps) {
   return (
-    <Card
-      sx={{
-        margin: '8px 0',
-        border: '1px solid #ccc',
-        borderRadius: '8px',
-        boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
-        transition: '0.3s ease',
-        '&:hover': {
-          boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
-        },
-      }}
-    >
+    <Card className="tour-card">
       <CardActionArea onClick={onClick} data-id={id}>
         <CardContent>
           <Typography variant="h6" component="div">
