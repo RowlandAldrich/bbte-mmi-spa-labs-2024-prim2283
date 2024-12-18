@@ -1,5 +1,6 @@
 import React from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { Button, Box } from '@mui/material';
 import { useTour, useDeleteTour } from '../hooks/useTours';
 import TourCard from '../components/TourCard';
 
@@ -21,8 +22,7 @@ function TourDetails() {
   if (isError) return <div>Error loading tour details!</div>;
 
   return (
-    <div>
-      {/* Use TourCard to display tour details */}
+    <Box>
       <TourCard
         id={tour.id}
         name={tour.name}
@@ -30,32 +30,22 @@ function TourDetails() {
         endPlace={tour.endPlace}
         startTime={tour.startTime}
         price={tour.price}
+        detailed
         onClick={() => {
           console.log(`Viewing tour ${tour.name}`);
         }}
       />
-      <div style={{ marginTop: '16px' }}>
-        <Link to={`/tours/${id}/edit`} style={{ marginRight: '8px' }}>
-          <button type="button" style={{ padding: '8px 16px' }}>
+      <Box mt={2}>
+        <Link to={`/tours/${id}/edit`} style={{ textDecoration: 'none', marginRight: '8px' }}>
+          <Button variant="contained" color="primary">
             Edit Tour
-          </button>
+          </Button>
         </Link>
-        <button
-          type="button"
-          onClick={handleDelete}
-          style={{
-            padding: '8px 16px',
-            backgroundColor: '#f44336',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer',
-          }}
-        >
+        <Button variant="contained" color="error" onClick={handleDelete} sx={{ marginLeft: '8px' }}>
           Delete Tour
-        </button>
-      </div>
-    </div>
+        </Button>
+      </Box>
+    </Box>
   );
 }
 

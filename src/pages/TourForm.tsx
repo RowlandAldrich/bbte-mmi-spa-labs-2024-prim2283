@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { TextField, Button, Box, Typography } from '@mui/material';
 import { useCreateTour, useUpdateTour, useTour } from '../hooks/useTours';
 
 function TourForm() {
@@ -47,54 +48,55 @@ function TourForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <p>Name:</p>
-        <input
-          id="name"
-          type="text"
-          value={formData.name}
-          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-        />
-      </div>
-      <div>
-        <p>Start Place:</p>
-        <input
-          id="startPlace"
-          type="text"
-          value={formData.startPlace}
-          onChange={(e) => setFormData({ ...formData, startPlace: e.target.value })}
-        />
-      </div>
-      <div>
-        <p>End Place:</p>
-        <input
-          id="endPlace"
-          type="text"
-          value={formData.endPlace}
-          onChange={(e) => setFormData({ ...formData, endPlace: e.target.value })}
-        />
-      </div>
-      <div>
-        <p>Start Time:</p>
-        <input
-          id="startTime"
-          type="datetime-local"
-          value={formData.startTime}
-          onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
-        />
-      </div>
-      <div>
-        <p>Price:</p>
-        <input
-          id="price"
-          type="number"
-          value={formData.price}
-          onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
-        />
-      </div>
-      <button type="submit">Create Tour</button>
-    </form>
+    <Box component="form" onSubmit={handleSubmit} sx={{ maxWidth: 400, mx: 'auto', mt: 4 }}>
+      <Typography variant="h5" component="h1" gutterBottom>
+        {isEdit ? 'Edit Tour' : 'Create Tour'}
+      </Typography>
+      <TextField
+        fullWidth
+        margin="normal"
+        label="Name"
+        variant="outlined"
+        value={formData.name}
+        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+      />
+      <TextField
+        fullWidth
+        margin="normal"
+        label="Start Place"
+        variant="outlined"
+        value={formData.startPlace}
+        onChange={(e) => setFormData({ ...formData, startPlace: e.target.value })}
+      />
+      <TextField
+        fullWidth
+        margin="normal"
+        label="End Place"
+        variant="outlined"
+        value={formData.endPlace}
+        onChange={(e) => setFormData({ ...formData, endPlace: e.target.value })}
+      />
+      <TextField
+        fullWidth
+        margin="normal"
+        label="Start Time"
+        variant="outlined"
+        value={formData.startTime}
+        onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
+      />
+      <TextField
+        fullWidth
+        margin="normal"
+        label="Price"
+        type="number"
+        variant="outlined"
+        value={formData.price}
+        onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
+      />
+      <Button type="submit" variant="contained" color="primary" fullWidth sx={{ mt: 2 }}>
+        {isEdit ? 'Update Tour' : 'Create Tour'}
+      </Button>
+    </Box>
   );
 }
 

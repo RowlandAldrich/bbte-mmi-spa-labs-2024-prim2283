@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Grid, Typography, Button } from '@mui/material';
 import { useTours } from '../hooks/useTours';
 import TourCard from '../components/TourCard';
 
@@ -7,27 +8,24 @@ function TourList() {
   const { data: tours, isLoading, isError } = useTours();
   const navigate = useNavigate();
 
-  if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Error loading tours!</div>;
+  if (isLoading) return <Typography>Loading...</Typography>;
+  if (isError) return <Typography>Error loading tours!</Typography>;
 
   return (
     <div>
-      <h1>Tour List</h1>
-      <Link to="/tours/new">Create New Tour</Link>
-      <div>
+      <Typography variant="h4" gutterBottom>
+        Tour List
+      </Typography>
+      <Button variant="contained" color="primary" component={Link} to="/tours/new" style={{ marginBottom: '16px' }}>
+        New Tour
+      </Button>
+      <Grid container spacing={2}>
         {tours?.map((tour) => (
-          <TourCard
-            key={tour.id}
-            id={tour.id}
-            name={tour.name}
-            startPlace={tour.startPlace}
-            endPlace={tour.endPlace}
-            startTime={tour.startTime}
-            price={tour.price}
-            onClick={() => navigate(`/tours/${tour.id}`)}
-          />
+          <Grid item xs={12} sm={6} md={4} lg={3} key={tour.id}>
+            <TourCard id={tour.id} name={tour.name} price={tour.price} onClick={() => navigate(`/tours/${tour.id}`)} />
+          </Grid>
         ))}
-      </div>
+      </Grid>
     </div>
   );
 }
