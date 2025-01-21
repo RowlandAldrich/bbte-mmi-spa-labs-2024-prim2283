@@ -30,8 +30,9 @@ export const useUpdateTour = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: { id: number; tour: Omit<Tour, 'id'> }) => updateTour(data.id, data.tour),
-    onSuccess: () => {
+    onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({ queryKey: ['tours'] });
+      queryClient.invalidateQueries({ queryKey: ['tour', id] });
     },
   });
 };
@@ -40,8 +41,9 @@ export const useDeleteTour = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => deleteTour(id),
-    onSuccess: () => {
+    onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['tours'] });
+      queryClient.invalidateQueries({ queryKey: ['tour', id] });
     },
   });
 };

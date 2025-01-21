@@ -6,7 +6,7 @@ import { styled } from '@mui/system';
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
   borderRadius: theme.shape.borderRadius,
-  backgroundColor: '#f1f1f1',
+  backgroundColor: '#f3f3f3',
   marginLeft: theme.spacing(2),
   padding: '0 10px',
   width: 'auto',
@@ -29,7 +29,7 @@ function Navbar({ onSearch = () => {} }: { onSearch?: (query: string) => void })
   );
 
   return (
-    <AppBar position="static">
+    <AppBar position="static" sx={{ backgroundColor: '#4c6691', marginBottom: '30px' }}>
       <Toolbar>
         <Typography
           variant="h6"
