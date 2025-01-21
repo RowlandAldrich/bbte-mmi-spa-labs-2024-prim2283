@@ -1,37 +1,45 @@
-import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Grid, Typography, Button } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import { Grid, Typography } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import { useTours } from '../hooks/useTours';
 import TourCard from '../components/TourCard';
 import './TourList.css';
 
-function TourList() {
+function TourList({ searchQuery }: { searchQuery: string }) {
   const { data: tours, isLoading, isError } = useTours();
+  const [filteredTours, setFilteredTours] = useState([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (tours) {
+      const lowerCaseQuery = searchQuery.toLowerCase();
+      setFilteredTours(tours.filter((tour) => tour.name.toLowerCase().includes(lowerCaseQuery)));
+    }
+  }, [tours, searchQuery]);
 
   if (isLoading) return <Typography>Loading...</Typography>;
   if (isError) return <Typography>Error loading tours!</Typography>;
 
   return (
     <div>
-      <Typography variant="h4" gutterBottom>
-        Tour List
-      </Typography>
-      <Button variant="contained" color="primary" component={Link} to="/tours/new" style={{ marginBottom: '16px' }}>
-        New Tour
-      </Button>
       <div className="cards-Container">
         <Grid container spacing={2}>
-          {tours?.map((tour) => (
-            <Grid item xs={12} sm={6} md={4} lg={3} key={tour.id}>
-              <TourCard
-                id={tour.id}
-                name={tour.name}
-                price={tour.price}
-                onClick={() => navigate(`/tours/${tour.id}`)}
-              />
-            </Grid>
-          ))}
+          {filteredTours.length > 0 ? (
+            filteredTours.map((tour) => (
+              <Grid item xs={12} sm={6} md={4} lg={3} key={tour.id}>
+                <TourCard
+                  id={tour.id}
+                  name={tour.name}
+                  price={tour.price}
+                  onClick={() => navigate(`/tours/${tour.id}`)}
+                />
+              </Grid>
+            ))
+          ) : (
+            <Typography style={{ textAlign: 'center', marginTop: '20px', marginLeft: '45%' }}>
+              Ouch... there&apos;s no such tour!
+            </Typography>
+          )}
         </Grid>
       </div>
     </div>

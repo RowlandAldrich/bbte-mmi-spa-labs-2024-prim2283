@@ -1,17 +1,22 @@
+import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import TourList from './pages/TourList';
 import TourDetails from './pages/TourDetails';
 import TourForm from './pages/TourForm';
+import Navbar from './components/Navbar';
 
 const queryClient = new QueryClient();
 
 function App() {
+  const [searchQuery, setSearchQuery] = useState('');
+
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <Navbar onSearch={setSearchQuery} />
         <Routes>
-          <Route path="/" element={<TourList />} />
+          <Route path="/" element={<TourList searchQuery={searchQuery} />} />
           <Route path="/tours/:id" element={<TourDetails />} />
           <Route path="/tours/new" element={<TourForm />} />
           <Route path="/tours/:id/edit" element={<TourForm />} />
