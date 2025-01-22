@@ -5,6 +5,8 @@ import TourList from './pages/TourList';
 import TourDetails from './pages/TourDetails';
 import TourForm from './pages/TourForm';
 import Navbar from './components/Navbar';
+import LoginPage from './pages/LoginPage';
+import RegistrationPage from './pages/RegistrationPage';
 
 const queryClient = new QueryClient();
 
@@ -20,6 +22,8 @@ function App() {
           <Route path="/tours/:id" element={<TourDetails />} />
           <Route path="/tours/new" element={<TourForm />} />
           <Route path="/tours/:id/edit" element={<TourForm />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegistrationPage />} />
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>
