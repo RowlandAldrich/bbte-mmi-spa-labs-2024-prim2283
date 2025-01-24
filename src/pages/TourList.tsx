@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Grid, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useTours } from '../hooks/useTours';
 import TourCard from '../components/TourCard';
 import './TourList.css';
@@ -9,6 +10,7 @@ function TourList({ searchQuery }: { searchQuery: string }) {
   const { data: tours, isLoading, isError } = useTours();
   const [filteredTours, setFilteredTours] = useState([]);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (tours) {
@@ -37,7 +39,7 @@ function TourList({ searchQuery }: { searchQuery: string }) {
             ))
           ) : (
             <Typography style={{ textAlign: 'center', marginTop: '20px', marginLeft: '45%' }}>
-              Ouch... there&apos;s no such tour!
+              {t('noTours')}
             </Typography>
           )}
         </Grid>

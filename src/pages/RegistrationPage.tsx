@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Box, TextField, Button, Typography, Container, Snackbar, Alert } from '@mui/material';
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { registerUser } from '../api/authAPI';
 
 function RegistrationPage() {
   const [username, setUsername] = useState('');
@@ -13,6 +14,7 @@ function RegistrationPage() {
   const [snackbarSeverity, setSnackbarSeverity] = useState<'success' | 'error'>('success');
 
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleRegister = async () => {
     if (password !== confirmPassword) {
@@ -25,7 +27,7 @@ function RegistrationPage() {
     const userData = { username, email, password };
 
     try {
-      await axios.post('http://localhost:8080/api/users/register', userData);
+      await registerUser(userData);
       setSnackbarMessage('Registration successful!');
       setSnackbarSeverity('success');
       setSnackbarOpen(true);
@@ -52,7 +54,7 @@ function RegistrationPage() {
         }}
       >
         <Typography variant="h4" gutterBottom>
-          Register
+          {t('register')}
         </Typography>
         <Box component="form" sx={{ mt: 1 }}>
           <TextField
@@ -60,7 +62,7 @@ function RegistrationPage() {
             required
             fullWidth
             id="username"
-            label="Username"
+            label={t('username')}
             name="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -70,7 +72,7 @@ function RegistrationPage() {
             required
             fullWidth
             id="email"
-            label="Email Address"
+            label={t('email')}
             name="email"
             autoComplete="email"
             value={email}
@@ -81,7 +83,7 @@ function RegistrationPage() {
             required
             fullWidth
             name="password"
-            label="Password"
+            label={t('password')}
             type="password"
             id="password"
             autoComplete="new-password"
@@ -93,14 +95,14 @@ function RegistrationPage() {
             required
             fullWidth
             name="confirmPassword"
-            label="Confirm Password"
+            label={t('confirmPassword')}
             type="password"
             id="confirmPassword"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
           />
           <Button type="button" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }} onClick={handleRegister}>
-            Register
+            {t('register')}
           </Button>
         </Box>
       </Box>

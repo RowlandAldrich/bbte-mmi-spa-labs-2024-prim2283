@@ -1,7 +1,23 @@
-import React, { useState, useCallback } from 'react';
-import { AppBar, Toolbar, Typography, InputBase, Button, Box } from '@mui/material';
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  InputBase,
+  Button,
+  Box,
+  Select,
+  MenuItem,
+  SelectChangeEvent,
+  ListItemIcon,
+} from '@mui/material';
 import { Link, useLocation } from 'react-router-dom';
 import { styled } from '@mui/system';
+import Flag from 'react-world-flags';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../context/AuthContext';
+import { hasRole } from '../util/utilFunctions';
+import { useTheme } from '../context/ThemeContext';
 
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
@@ -14,7 +30,11 @@ const Search = styled('div')(({ theme }) => ({
 
 function Navbar({ onSearch = () => {} }: { onSearch?: (query: string) => void }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [language, setLanguage] = useState('en');
+  const { theme, setTheme } = useTheme();
+  const { user, logout, isAuthenticated } = useAuth();
   const location = useLocation();
+  const { t, i18n } = useTranslation();
 
   const handleSearchChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,6 +48,24 @@ function Navbar({ onSearch = () => {} }: { onSearch?: (query: string) => void })
     [onSearch, location.pathname],
   );
 
+  const handleLanguageChange = (event: SelectChangeEvent<string>) => {
+    const selectedLanguage = event.target.value;
+    setLanguage(selectedLanguage);
+    i18n.changeLanguage(selectedLanguage);
+    localStorage.setItem('locale', selectedLanguage);
+  };
+
+  const handleThemeChange = (event: SelectChangeEvent<string>) => {
+    const selectedTheme = event.target.value;
+    setTheme(selectedTheme);
+  };
+
+  useEffect(() => {
+    const savedLanguage = localStorage.getItem('locale') || 'en';
+    setLanguage(savedLanguage);
+    i18n.changeLanguage(savedLanguage);
+  }, [i18n]);
+
   return (
     <AppBar position="static" sx={{ backgroundColor: '#4c6691', marginBottom: '30px' }}>
       <Toolbar>
@@ -37,24 +75,68 @@ function Navbar({ onSearch = () => {} }: { onSearch?: (query: string) => void })
           to="/"
           style={{ textDecoration: 'none', color: 'inherit', marginRight: '16px' }}
         >
-          Tours App
+          {isAuthenticated ? `${user?.username}` : t('guest')}
         </Typography>
         <Button color="inherit" component={Link} to="/" style={{ marginRight: '16px' }}>
-          Homepage
+          {t('homepage')}
         </Button>
-        <Button color="inherit" component={Link} to="/tours/new" style={{ marginRight: '16px' }}>
-          Add Tour
-        </Button>
+        {isAuthenticated && hasRole(user, 'ADMIN') && (
+          <Button color="inherit" component={Link} to="/tours/new" style={{ marginRight: '16px' }}>
+            {t('addTour')}
+          </Button>
+        )}
         <Box sx={{ flexGrow: 1 }} />
         {location.pathname === '/' && (
           <Search>
             <InputBase
-              placeholder="Search tours..."
+              placeholder={t('searchPlaceholder')}
               value={searchQuery}
               onChange={handleSearchChange}
               style={{ width: 200 }}
             />
           </Search>
+        )}
+        <Select
+          value={language}
+          onChange={handleLanguageChange}
+          style={{ color: 'white', marginLeft: '12px', marginRight: '16px', minWidth: '150px' }}
+        >
+          <MenuItem value="en">
+            <ListItemIcon>
+              <Flag code="GB" style={{ width: 24, height: 16 }} />
+            </ListItemIcon>
+            English
+          </MenuItem>
+          <MenuItem value="hu">
+            <ListItemIcon>
+              <Flag code="HU" style={{ width: 24, height: 16 }} />
+            </ListItemIcon>
+            Magyar
+          </MenuItem>
+          <MenuItem value="ro">
+            <ListItemIcon>
+              <Flag code="RO" style={{ width: 24, height: 16 }} />
+            </ListItemIcon>
+            Română
+          </MenuItem>
+        </Select>
+        <Select
+          value={theme}
+          onChange={handleThemeChange}
+          style={{ color: 'white', marginLeft: '12px', minWidth: '150px' }}
+        >
+          <MenuItem value="light">Light</MenuItem>
+          <MenuItem value="dark">Dark</MenuItem>
+          <MenuItem value="blue">Blue</MenuItem>
+        </Select>
+        {isAuthenticated ? (
+          <Button color="inherit" onClick={logout} style={{ marginLeft: '10px' }}>
+            {t('logout')}
+          </Button>
+        ) : (
+          <Button color="inherit" component={Link} to="/login">
+            {t('login')}
+          </Button>
         )}
       </Toolbar>
     </AppBar>

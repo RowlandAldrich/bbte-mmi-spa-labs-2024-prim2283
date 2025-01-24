@@ -1,5 +1,20 @@
 body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  
+  .dark-theme {
+    background: linear-gradient(to right, #2a2a2a, #424242);
+    color: #ffffff;
+  }
+  
+  .light-theme {
+    background: linear-gradient(to right, #ffffff, #8994cb);
+    color: #333333;
+  }
+  
+  .blue-theme {
     background: linear-gradient(to right, #727990, #252f61);
-    animation: gradient-animation 10s ease infinite;
-}
-
+    color: #2d6dcd;
+  }

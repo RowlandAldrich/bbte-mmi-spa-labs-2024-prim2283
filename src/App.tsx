@@ -7,6 +7,9 @@ import TourForm from './pages/TourForm';
 import Navbar from './components/Navbar';
 import LoginPage from './pages/LoginPage';
 import RegistrationPage from './pages/RegistrationPage';
+import PrivateRoute from './components/PrivateRoute';
+import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 const queryClient = new QueryClient();
 
@@ -15,17 +18,35 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Navbar onSearch={setSearchQuery} />
-        <Routes>
-          <Route path="/" element={<TourList searchQuery={searchQuery} />} />
-          <Route path="/tours/:id" element={<TourDetails />} />
-          <Route path="/tours/new" element={<TourForm />} />
-          <Route path="/tours/:id/edit" element={<TourForm />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegistrationPage />} />
-        </Routes>
-      </BrowserRouter>
+      <AuthProvider>
+        <ThemeProvider>
+          <BrowserRouter>
+            <Navbar onSearch={setSearchQuery} />
+            <Routes>
+              <Route path="/" element={<TourList searchQuery={searchQuery} />} />
+              <Route path="/tours/:id" element={<TourDetails />} />
+              <Route
+                path="/tours/new"
+                element={
+                  <PrivateRoute>
+                    <TourForm />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/tours/:id/edit"
+                element={
+                  <PrivateRoute>
+                    <TourForm />
+                  </PrivateRoute>
+                }
+              />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegistrationPage />} />
+            </Routes>
+          </BrowserRouter>
+        </ThemeProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

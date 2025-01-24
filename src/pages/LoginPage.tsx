@@ -1,25 +1,23 @@
 import React, { useState } from 'react';
 import { Box, TextField, Button, Typography, Container } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../context/AuthContext';
+import { loginUser } from '../api/authAPI';
 
 function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
+  const { login } = useAuth();
+  const { t } = useTranslation();
 
   const handleLogin = async () => {
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/login', {
-        username,
-        password,
-      });
-
-      const { token } = response.data.token;
-
-      localStorage.setItem('jwtToken', token);
-
+      const { token } = await loginUser(username, password);
+      localStorage.setItem('token', token);
+      login(token);
       navigate('/');
     } catch (error) {
       setErrorMessage('Invalid username or password. Please try again.');
@@ -38,7 +36,7 @@ function LoginPage() {
         }}
       >
         <Typography variant="h4" gutterBottom>
-          Login
+          {t('login')}
         </Typography>
         {errorMessage && (
           <Typography variant="body1" color="error" sx={{ marginBottom: 2 }}>
@@ -51,7 +49,7 @@ function LoginPage() {
             required
             fullWidth
             id="username"
-            label="Username"
+            label={t('username')}
             name="username"
             autoComplete="username"
             autoFocus
@@ -63,7 +61,7 @@ function LoginPage() {
             required
             fullWidth
             name="password"
-            label="Password"
+            label={t('password')}
             type="password"
             id="password"
             autoComplete="current-password"
@@ -71,12 +69,12 @@ function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
           <Button type="button" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }} onClick={handleLogin}>
-            Login
+            {t('login')}
           </Button>
           <Typography variant="body2" align="center">
-            Don&apos;t have an account?{' '}
+            {t('noAccount')}
             <Button onClick={() => navigate('/register')} sx={{ cursor: 'pointer' }}>
-              Sign up here
+              {t('signUpHere')}
             </Button>
           </Typography>
         </Box>

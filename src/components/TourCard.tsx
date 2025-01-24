@@ -1,6 +1,7 @@
 import React from 'react';
 import { Card, CardActionArea, CardContent, Typography } from '@mui/material';
 import './TourCard.css';
+import { useTranslation } from 'react-i18next';
 
 interface TourCardProps {
   id: number;
@@ -23,6 +24,7 @@ function TourCard({
   detailed = false,
   onClick,
 }: TourCardProps) {
+  const { t } = useTranslation();
   return (
     <Card className="tour-card">
       <CardActionArea onClick={onClick} data-id={id}>
@@ -31,14 +33,14 @@ function TourCard({
             {name}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            <strong>Price:</strong> {price} RON
+            <strong>{t('price')}:</strong> {price} RON
           </Typography>
           {detailed && (
             <>
               <Typography variant="body2" color="text.secondary">
-                <strong>From:</strong> {startPlace} <br />
-                <strong>To:</strong> {endPlace} <br />
-                <strong>Start Time:</strong> {startTime}
+                <strong>{t('from')}:</strong> {startPlace} <br />
+                <strong>{t('to')}:</strong> {endPlace} <br />
+                <strong>{t('startTime')}:</strong> {startTime}
               </Typography>
             </>
           )}

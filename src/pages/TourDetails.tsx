@@ -1,14 +1,19 @@
 import React from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Button, Box } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { useTour, useDeleteTour } from '../hooks/useTours';
 import TourCard from '../components/TourCard';
+import { useAuth } from '../context/AuthContext';
+import { hasRole } from '../util/utilFunctions';
 
 function TourDetails() {
   const { id } = useParams<{ id: string }>();
   const { data: tour, isLoading, isError } = useTour(Number(id));
   const deleteTourMutation = useDeleteTour();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const { t } = useTranslation();
 
   const handleDelete = () => {
     deleteTourMutation.mutate(Number(id), {
@@ -35,16 +40,18 @@ function TourDetails() {
           console.log(`Viewing tour ${tour.name}`);
         }}
       />
-      <Box mt={2}>
-        <Link to={`/tours/${id}/edit`} style={{ textDecoration: 'none', marginRight: '8px' }}>
-          <Button variant="contained" color="primary">
-            Edit Tour
+      {hasRole(user, 'ADMIN') && (
+        <Box mt={2}>
+          <Link to={`/tours/${id}/edit`} style={{ textDecoration: 'none', marginRight: '8px', marginLeft: '15px' }}>
+            <Button variant="contained" color="primary">
+              {t('editTour')}
+            </Button>
+          </Link>
+          <Button variant="contained" color="error" onClick={handleDelete} sx={{ marginLeft: '8px' }}>
+            {t('deleteTour')}
           </Button>
-        </Link>
-        <Button variant="contained" color="error" onClick={handleDelete} sx={{ marginLeft: '8px' }}>
-          Delete Tour
-        </Button>
-      </Box>
+        </Box>
+      )}
     </Box>
   );
 }
