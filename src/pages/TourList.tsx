@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTours } from '../hooks/useTours';
 import TourCard from '../components/TourCard';
-import './TourList.css';
+import '../style/TourList.css';
 
 function TourList({ searchQuery }: { searchQuery: string }) {
   const { data: tours, isLoading, isError } = useTours();

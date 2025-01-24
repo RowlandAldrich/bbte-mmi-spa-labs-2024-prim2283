@@ -1,0 +1,13 @@
+.participant-card {
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: 0.3s ease;
+    background-color: rgb(125, 167, 186) !important;
+  }
+  
+  .participant-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.49);
+  }
+  

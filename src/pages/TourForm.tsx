@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { TextField, Button, Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useCreateTour, useUpdateTour, useTour } from '../hooks/useTours';
-import './TourForm.css';
+import '../style/TourForm.css';
 
 function TourForm() {
   const { id } = useParams<{ id: string }>();

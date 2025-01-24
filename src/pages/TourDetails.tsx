@@ -1,15 +1,22 @@
 import React from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { Button, Box } from '@mui/material';
+import { Button, Box, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useTour, useDeleteTour } from '../hooks/useTours';
+import { useGetParticipantsByTour } from '../hooks/useParticipants';
 import TourCard from '../components/TourCard';
+import ParticipantCard from '../components/ParticipantCard';
 import { useAuth } from '../context/AuthContext';
 import { hasRole } from '../util/utilFunctions';
 
 function TourDetails() {
   const { id } = useParams<{ id: string }>();
   const { data: tour, isLoading, isError } = useTour(Number(id));
+  const {
+    data: participants,
+    isLoading: isParticipantsLoading,
+    isError: isParticipantsError,
+  } = useGetParticipantsByTour(Number(id));
   const deleteTourMutation = useDeleteTour();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -21,6 +28,35 @@ function TourDetails() {
         navigate('/');
       },
     });
+  };
+
+  const renderParticipants = () => {
+    if (isParticipantsLoading) return <div>Loading participants...</div>;
+    if (isParticipantsError) return <div>Error loading participants!</div>;
+
+    return (
+      <Box mt={2}>
+        <h2 style={{ textAlign: 'center', color: '#bfc1c7' }}>{t('participant')}</h2>
+        {participants && participants.length > 0 ? (
+          <Box>
+            <Grid container spacing={2}>
+              {participants.map((participant) => (
+                <Grid item xs={12} sm={6} md={4} lg={3} key={participant.id}>
+                  <ParticipantCard
+                    id={participant.id}
+                    participantName={participant.participantName}
+                    age={participant.age}
+                    tourId={Number(id)}
+                  />
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
+        ) : (
+          <p style={{ textAlign: 'center', color: '#bfc1c7' }}>{t('noParticipants')}</p>
+        )}
+      </Box>
+    );
   };
 
   if (isLoading) return <div>Loading...</div>;
@@ -52,6 +88,7 @@ function TourDetails() {
           </Button>
         </Box>
       )}
+      {renderParticipants()}
     </Box>
   );
 }
