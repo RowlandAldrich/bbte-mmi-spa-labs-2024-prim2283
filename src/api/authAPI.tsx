@@ -12,6 +12,11 @@ export const loginUser = async (username: string, password: string): Promise<{ t
   return response.data;
 };
 
-export const registerUser = async (userData: { username: string; email: string; password: string }): Promise<void> => {
+export const registerUser = async (userData: {
+  fullName: string;
+  username: string;
+  email: string;
+  password: string;
+}): Promise<void> => {
   await api.post('/users/register', userData);
 };

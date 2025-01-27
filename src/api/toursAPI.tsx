@@ -40,3 +40,17 @@ export const deleteTour = async (id: number): Promise<Tour> => {
   const response = await api.delete(`/tours/${id}`);
   return response.data;
 };
+
+export const getFilteredTours = async (filters: {
+  name?: string;
+  startPlace?: string;
+  maxPrice?: number;
+}): Promise<Tour[]> => {
+  const params = new URLSearchParams();
+  if (filters.name) params.append('name', filters.name);
+  if (filters.startPlace) params.append('startPlace', filters.startPlace);
+  if (filters.maxPrice) params.append('maxPrice', String(filters.maxPrice));
+
+  const response = await api.get(`/tours?${params.toString()}`);
+  return response.data;
+};

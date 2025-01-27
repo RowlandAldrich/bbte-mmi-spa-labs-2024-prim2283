@@ -19,6 +19,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const savedToken = localStorage.getItem('token');
     if (savedToken) {
+      console.log(jwtDecode<User>(savedToken));
       setAuthToken(savedToken);
       setUser(jwtDecode<User>(savedToken));
     }

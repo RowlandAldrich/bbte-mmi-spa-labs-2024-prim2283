@@ -27,7 +27,7 @@ function ParticipantCard({ id, participantName, age, tourId }: ParticipantProps)
   };
 
   return (
-    <Card className="participant-card" style={{ marginLeft: '13%', position: 'relative' }}>
+    <Card className="participant-card" style={{ marginLeft: '15px', marginRight: '10px', position: 'relative' }}>
       <CardContent>
         <Typography variant="h6" component="div">
           {participantName}

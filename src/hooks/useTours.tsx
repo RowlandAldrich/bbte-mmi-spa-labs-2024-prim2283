@@ -1,10 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Tour, createTour, getAllTours, getTourById, updateTour, deleteTour } from '../api/toursAPI';
+import { Tour, createTour, getAllTours, getTourById, updateTour, deleteTour, getFilteredTours } from '../api/toursAPI';
 
-export const useTours = () => {
+export const useTours = (filters?: { name?: string; startPlace?: string; maxPrice?: number }) => {
   return useQuery({
-    queryKey: ['tours'],
-    queryFn: getAllTours,
+    queryKey: filters ? ['tours', filters] : ['tours'],
+    queryFn: () => (filters ? getFilteredTours(filters) : getAllTours()),
   });
 };
 

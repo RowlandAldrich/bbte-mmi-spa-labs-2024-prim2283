@@ -10,14 +10,23 @@ import {
   MenuItem,
   SelectChangeEvent,
   ListItemIcon,
+  Badge,
+  IconButton,
+  Menu,
+  MenuItem as MuiMenuItem,
+  ListItemText,
+  Divider,
 } from '@mui/material';
+import NotificationsIcon from '@mui/icons-material/Notifications';
 import { Link, useLocation } from 'react-router-dom';
 import { styled } from '@mui/system';
 import Flag from 'react-world-flags';
 import { useTranslation } from 'react-i18next';
+import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../context/AuthContext';
 import { hasRole } from '../util/utilFunctions';
 import { useTheme } from '../context/ThemeContext';
+import { useUnreadNotifications, useMarkNotificationsAsRead } from '../hooks/useNotifications';
 
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
@@ -35,6 +44,37 @@ function Navbar({ onSearch = () => {} }: { onSearch?: (query: string) => void })
   const { user, logout, isAuthenticated } = useAuth();
   const location = useLocation();
   const { t, i18n } = useTranslation();
+
+  const { data: notifications } = useUnreadNotifications(user?.id || 0);
+  const markAsReadMutation = useMarkNotificationsAsRead();
+
+  const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
+  const isMenuOpen = Boolean(menuAnchor);
+
+  const queryClient = useQueryClient();
+
+  const handleMarkAsRead = () => {
+    if (notifications?.length) {
+      markAsReadMutation.mutate(
+        notifications.map((n) => n.id),
+        {
+          onSuccess: () => {
+            queryClient.invalidateQueries({
+              queryKey: ['notifications', 'unread', user?.id],
+            });
+          },
+        },
+      );
+    }
+  };
+
+  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
+    setMenuAnchor(event.currentTarget);
+  };
+
+  const handleMenuClose = () => {
+    setMenuAnchor(null);
+  };
 
   const handleSearchChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -129,6 +169,59 @@ function Navbar({ onSearch = () => {} }: { onSearch?: (query: string) => void })
           <MenuItem value="dark">Dark</MenuItem>
           <MenuItem value="blue">Blue</MenuItem>
         </Select>
+        {isAuthenticated && (
+          <>
+            <IconButton color="inherit" onClick={handleMenuOpen} style={{ marginLeft: '12px' }}>
+              <Badge badgeContent={notifications?.length || 0} color="error">
+                <NotificationsIcon />
+              </Badge>
+            </IconButton>
+            <Menu
+              anchorEl={menuAnchor}
+              open={isMenuOpen}
+              onClose={handleMenuClose}
+              PaperProps={{
+                style: {
+                  width: 'auto',
+                  maxWidth: 400,
+                  overflow: 'hidden',
+                },
+              }}
+            >
+              {notifications && notifications.length > 0 ? (
+                notifications.map((n) => (
+                  <MuiMenuItem key={n.id}>
+                    <ListItemText
+                      primary={
+                        <Typography
+                          noWrap
+                          sx={{
+                            textOverflow: 'ellipsis',
+                            overflow: 'hidden',
+                            maxWidth: '100%',
+                          }}
+                        >
+                          {n.message}
+                        </Typography>
+                      }
+                      secondary={new Date(n.createdAt).toLocaleString()}
+                    />
+                  </MuiMenuItem>
+                ))
+              ) : (
+                <MuiMenuItem>
+                  <Typography variant="body2">{t('noNotifications')}</Typography>
+                </MuiMenuItem>
+              )}
+              <Divider />
+              <MuiMenuItem onClick={handleMarkAsRead}>
+                <Typography variant="body2" color="primary">
+                  {t('markAllAsRead')}
+                </Typography>
+              </MuiMenuItem>
+            </Menu>
+          </>
+        )}
         {isAuthenticated ? (
           <Button color="inherit" onClick={logout} style={{ marginLeft: '10px' }}>
             {t('logout')}

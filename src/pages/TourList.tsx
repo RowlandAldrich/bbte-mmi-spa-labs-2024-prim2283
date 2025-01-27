@@ -1,29 +1,37 @@
 import React, { useState, useEffect } from 'react';
-import { Grid, Typography } from '@mui/material';
+import { Grid, Typography, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTours } from '../hooks/useTours';
 import TourCard from '../components/TourCard';
+import FilterBar from '../components/FilterBar';
 import '../style/TourList.css';
 
 function TourList({ searchQuery }: { searchQuery: string }) {
-  const { data: tours, isLoading, isError } = useTours();
+  const [filters, setFilters] = useState<{ name?: string; startPlace?: string; maxPrice?: number }>({});
   const [filteredTours, setFilteredTours] = useState([]);
+  const { data: tours, isLoading, isError } = useTours(filters);
   const navigate = useNavigate();
   const { t } = useTranslation();
 
   useEffect(() => {
     if (tours) {
       const lowerCaseQuery = searchQuery.toLowerCase();
-      setFilteredTours(tours.filter((tour) => tour.name.toLowerCase().includes(lowerCaseQuery)));
+      const searchFiltered = tours.filter((tour) => tour.name.toLowerCase().includes(lowerCaseQuery));
+      setFilteredTours(searchFiltered);
     }
   }, [tours, searchQuery]);
 
-  if (isLoading) return <Typography>Loading...</Typography>;
-  if (isError) return <Typography>Error loading tours!</Typography>;
+  const handleFilter = (newFilters: { name?: string; startPlace?: string; maxPrice?: number }) => {
+    setFilters(newFilters);
+  };
+
+  if (isLoading) return <Typography>{t('loading')}</Typography>;
+  if (isError) return <Typography>{t('errorLoadingTours')}</Typography>;
 
   return (
-    <div>
+    <Box>
+      <FilterBar onFilter={handleFilter} />
       <div className="cards-Container">
         <Grid container spacing={2}>
           {filteredTours.length > 0 ? (
@@ -44,7 +52,7 @@ function TourList({ searchQuery }: { searchQuery: string }) {
           )}
         </Grid>
       </div>
-    </div>
+    </Box>
   );
 }
 

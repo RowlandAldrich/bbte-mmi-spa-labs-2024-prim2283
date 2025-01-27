@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Card,
   CardActionArea,
@@ -13,10 +13,20 @@ import {
   Box,
   Snackbar,
   Alert,
+  IconButton,
 } from '@mui/material';
+import ThumbUpIcon from '@mui/icons-material/ThumbUp';
+import ThumbDownIcon from '@mui/icons-material/ThumbDown';
 import { useTranslation } from 'react-i18next';
-import { useAddParticipantToTour } from '../hooks/useParticipants';
+import {
+  useAddParticipantToTour,
+  useDeleteParticipantFromTour,
+  useGetParticipantsByTour,
+} from '../hooks/useParticipants';
+import { useTourLikes, useLikeTour, useDislikeTour } from '../hooks/useLikes';
 import '../style/TourCard.css';
+import { hasRole } from '../util/utilFunctions';
+import { useAuth } from '../context/AuthContext';
 
 interface TourCardProps {
   id: number;
@@ -40,15 +50,45 @@ function TourCard({
   onClick,
 }: TourCardProps) {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
-  const [participantName, setParticipantName] = useState('');
   const [age, setAge] = useState<number | ''>('');
+  const [isParticipant, setIsParticipant] = useState(false);
+  const [participantId, setParticipantId] = useState<number | null>(null);
   const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({
     open: false,
     message: '',
     severity: 'success',
   });
+
+  const { data: participants } = useGetParticipantsByTour(id);
   const addParticipantMutation = useAddParticipantToTour(id);
+  const deleteParticipantMutation = useDeleteParticipantFromTour(id);
+
+  const { data: likesData } = useTourLikes(id);
+  const likeMutation = useLikeTour();
+  const dislikeMutation = useDislikeTour();
+
+  useEffect(() => {
+    if (user && participants) {
+      const participant = participants.find((p) => p.participantName === user.fullName);
+      if (participant) {
+        setIsParticipant(true);
+        setParticipantId(participant.id);
+      } else {
+        setIsParticipant(false);
+        setParticipantId(null);
+      }
+    }
+  }, [user, participants]);
+
+  const handleLike = () => {
+    likeMutation.mutate({ userId: user.id, tourId: id });
+  };
+
+  const handleDislike = () => {
+    dislikeMutation.mutate({ userId: user.id, tourId: id });
+  };
 
   const handleOpen = () => {
     setOpen(true);
@@ -56,7 +96,6 @@ function TourCard({
 
   const handleClose = () => {
     setOpen(false);
-    setParticipantName('');
     setAge('');
   };
 
@@ -64,10 +103,10 @@ function TourCard({
     setSnackbar({ ...snackbar, open: false });
   };
 
-  const handleSubmit = () => {
-    if (participantName && age) {
+  const handleJoinTour = () => {
+    if (age) {
       addParticipantMutation.mutate(
-        { participantName, age: Number(age), tourId: id },
+        { participantName: user.fullName, age: Number(age), tourId: id, userId: user.id },
         {
           onSuccess: () => {
             handleClose();
@@ -86,6 +125,27 @@ function TourCard({
           },
         },
       );
+    }
+  };
+
+  const handleLeaveTour = () => {
+    if (participantId) {
+      deleteParticipantMutation.mutate(participantId, {
+        onSuccess: () => {
+          setSnackbar({
+            open: true,
+            message: t('successfullyLeft'),
+            severity: 'success',
+          });
+        },
+        onError: () => {
+          setSnackbar({
+            open: true,
+            message: t('leaveError'),
+            severity: 'error',
+          });
+        },
+      });
     }
   };
 
@@ -110,11 +170,35 @@ function TourCard({
           )}
         </CardContent>
       </CardActionArea>
-      {detailed && (
+      <Box display="flex" justifyContent="space-between" alignItems="center" padding="8px">
+        <Box>
+          <IconButton onClick={handleLike} color="primary">
+            <ThumbUpIcon />
+          </IconButton>
+          <Typography component="span" variant="body2" style={{ marginLeft: '5px' }}>
+            {likesData?.likes ?? 0}
+          </Typography>
+        </Box>
+        <Box>
+          <IconButton onClick={handleDislike} color="secondary">
+            <ThumbDownIcon />
+          </IconButton>
+          <Typography component="span" variant="body2" style={{ marginLeft: '5px' }}>
+            {likesData?.dislikes ?? 0}
+          </Typography>
+        </Box>
+      </Box>
+      {detailed && (hasRole(user, 'ADMIN') || hasRole(user, 'USER')) && (
         <Box textAlign="center" mt={2} mb={2}>
-          <Button variant="contained" color="primary" onClick={handleOpen}>
-            {t('joinTour')}
-          </Button>
+          {!isParticipant ? (
+            <Button variant="contained" color="primary" onClick={handleOpen}>
+              {t('joinTour')}
+            </Button>
+          ) : (
+            <Button variant="contained" color="secondary" onClick={handleLeaveTour}>
+              {t('leaveTour')}
+            </Button>
+          )}
         </Box>
       )}
 
@@ -123,14 +207,6 @@ function TourCard({
         <DialogContent>
           <TextField
             autoFocus
-            margin="dense"
-            label={t('fullName')}
-            type="text"
-            fullWidth
-            value={participantName}
-            onChange={(e) => setParticipantName(e.target.value)}
-          />
-          <TextField
             margin="dense"
             label={t('age')}
             type="number"
@@ -143,7 +219,7 @@ function TourCard({
           <Button onClick={handleClose} color="secondary">
             {t('cancel')}
           </Button>
-          <Button onClick={handleSubmit} color="primary" disabled={!participantName || !age}>
+          <Button onClick={handleJoinTour} color="primary" disabled={!age}>
             {t('confirm')}
           </Button>
         </DialogActions>

@@ -12,6 +12,7 @@ export interface Participant {
   participantName: string;
   age: number;
   tourId: number;
+  userId: number;
 }
 
 export const getParticipantByTour = async (tourId: number): Promise<Participant[]> => {
@@ -19,10 +20,7 @@ export const getParticipantByTour = async (tourId: number): Promise<Participant[
   return response.data;
 };
 
-export const addParticipantToTour = async (
-  tourId: number,
-  participant: Omit<Participant, 'id'>,
-): Promise<Participant> => {
+export const addParticipantToTour = async (tourId: number, participant: Omit<Participant, 'id'>) => {
   const response = await api.post(`/tours/${tourId}/participants`, participant);
   return response.data;
 };

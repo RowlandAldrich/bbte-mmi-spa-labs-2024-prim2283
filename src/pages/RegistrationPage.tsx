@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { registerUser } from '../api/authAPI';
 
 function RegistrationPage() {
+  const [fullName, setFullName] = useState('');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,7 +25,7 @@ function RegistrationPage() {
       return;
     }
 
-    const userData = { username, email, password };
+    const userData = { fullName, username, email, password };
 
     try {
       await registerUser(userData);
@@ -57,6 +58,16 @@ function RegistrationPage() {
           {t('register')}
         </Typography>
         <Box component="form" sx={{ mt: 1 }}>
+          <TextField
+            margin="normal"
+            required
+            fullWidth
+            id="fullName"
+            label={t('fullName')}
+            name="fullName"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+          />
           <TextField
             margin="normal"
             required
