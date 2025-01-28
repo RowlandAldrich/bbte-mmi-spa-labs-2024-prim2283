@@ -8,9 +8,9 @@ import FilterBar from '../components/FilterBar';
 import '../style/TourList.css';
 
 function TourList({ searchQuery }: { searchQuery: string }) {
-  const [filters, setFilters] = useState<{ name?: string; startPlace?: string; maxPrice?: number }>({});
-  const [filteredTours, setFilteredTours] = useState([]);
-  const { data: tours, isLoading, isError } = useTours(filters);
+  const [filters, setFilters] = useState<{ name?: string; startPlace?: string; maxPrice?: number }>({}); // allapot a szuresi feltetelek tarolasara.
+  const [filteredTours, setFilteredTours] = useState([]); // allapot a szurt turak tarolasara.
+  const { data: tours, isLoading, isError } = useTours(filters); // hook a turak adatainak betoltesere, a szuresi feltetelek alapjan.
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -24,9 +24,11 @@ function TourList({ searchQuery }: { searchQuery: string }) {
 
   const handleFilter = (newFilters: { name?: string; startPlace?: string; maxPrice?: number }) => {
     setFilters(newFilters);
+    // a szuresi feltetelek frissitese.
   };
 
   if (isLoading) return <Typography>{t('loading')}</Typography>;
+
   if (isError) return <Typography>{t('errorLoadingTours')}</Typography>;
 
   return (

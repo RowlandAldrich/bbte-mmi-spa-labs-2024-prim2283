@@ -6,21 +6,21 @@ import { useAuth } from '../context/AuthContext';
 import { loginUser } from '../api/authAPI';
 
 function LoginPage() {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
-  const navigate = useNavigate();
-  const { login } = useAuth();
+  const [username, setUsername] = useState(''); // allapot a felhasznalonev szamara.
+  const [password, setPassword] = useState(''); // allapot a jelszo szamara.
+  const [errorMessage, setErrorMessage] = useState(''); // allapot a hiba uzenet szamara.
+  const navigate = useNavigate(); // navigacios hook inicializalasa.
+  const { login } = useAuth(); // az autentikacios contextbol a bejelentkezo fuggveny lekerese.
   const { t } = useTranslation();
 
   const handleLogin = async () => {
     try {
-      const { token } = await loginUser(username, password);
-      localStorage.setItem('token', token);
+      const { token } = await loginUser(username, password); // API hivas a bejelentkezeshez, amely visszaad egy JWT tokent.
+      localStorage.setItem('token', token); // A JWT token elmentese a localStorage-ba.
       login(token);
-      navigate('/');
+      navigate('/'); // navigalas a fooldalra sikeres bejelentkezes utan.
     } catch (error) {
-      setErrorMessage('Invalid username or password. Please try again.');
+      setErrorMessage(t('invalidCredentials'));
       console.error('Login error:', error);
     }
   };

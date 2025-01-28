@@ -5,36 +5,47 @@ import { useTranslation } from 'react-i18next';
 import { registerUser } from '../api/authAPI';
 
 function RegistrationPage() {
-  const [fullName, setFullName] = useState('');
-  const [username, setUsername] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [snackbarOpen, setSnackbarOpen] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState('');
-  const [snackbarSeverity, setSnackbarSeverity] = useState<'success' | 'error'>('success');
-
-  const navigate = useNavigate();
+  const [fullName, setFullName] = useState(''); // allapot a teljes nev beviteli mezohöz.
+  const [username, setUsername] = useState(''); // Allapot a felhasznalonev beviteli mezohöz.
+  const [email, setEmail] = useState(''); // Allapot az email beviteli mezohöz.
+  const [password, setPassword] = useState(''); // Allapot a jelszo beviteli mezohöz.
+  const [confirmPassword, setConfirmPassword] = useState(''); // Allapot a jelszo megerosites beviteli mezohöz.
+  const [snackbarOpen, setSnackbarOpen] = useState(false); // Snackbar nyitott allapotanak kezelese.
+  const [snackbarMessage, setSnackbarMessage] = useState(''); // A Snackbar-ban megjeleno uzenet.
+  const [snackbarSeverity, setSnackbarSeverity] = useState<'success' | 'error'>('success'); // A Snackbar uzenet tipusa (siker vagy hiba).
+  const navigate = useNavigate(); // Hook az oldalvaltas kezelesere.
   const { t } = useTranslation();
 
   const handleRegister = async () => {
-    if (password !== confirmPassword) {
-      setSnackbarMessage('Passwords do not match!');
+    if (!fullName || !username || !email || !password || !confirmPassword) {
+      setSnackbarMessage(t('allFieldRequired'));
       setSnackbarSeverity('error');
       setSnackbarOpen(true);
       return;
     }
 
-    const userData = { fullName, username, email, password };
+    if (password !== confirmPassword) {
+      // Ha a jelszo es a megerosites nem egyezik, hibauzenet megjelenitese.
+      setSnackbarMessage(t('passwordsNotMatching'));
+      setSnackbarSeverity('error');
+      setSnackbarOpen(true);
+      return;
+    }
+
+    const userData = { fullName, username, email, password }; // regisztracios adatok osszeallitasa.
 
     try {
       await registerUser(userData);
-      setSnackbarMessage('Registration successful!');
+      // API hivas a regisztracios adatok elkuldesere.
+
+      setSnackbarMessage(t('registrationSuccessful'));
       setSnackbarSeverity('success');
       setSnackbarOpen(true);
-      setTimeout(() => navigate('/login'), 2500);
+      // Sikeres regisztracio eseten siker uzenet megjelenitese.
+
+      setTimeout(() => navigate('/login'), 2500); // Atiranyitas a bejelentkezesi oldalra nehany masodperc utan.
     } catch (error) {
-      setSnackbarMessage('Registration failed. Please try again.');
+      setSnackbarMessage(t('registrationUnSuccessful'));
       setSnackbarSeverity('error');
       setSnackbarOpen(true);
     }

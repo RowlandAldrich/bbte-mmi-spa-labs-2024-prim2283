@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next';
 
 interface FilterBarProps {
   onFilter: (filters: { name?: string; startPlace?: string; maxPrice?: number }) => void;
+  // az onFilter fuggveny definicioja, amelyet a szurt adatok visszaadasara hasznalunk.
 }
 
 function FilterBar({ onFilter }: FilterBarProps) {
   const { t } = useTranslation();
+
   const [filters, setFilters] = useState({
     name: '',
     startPlace: '',
@@ -16,19 +18,27 @@ function FilterBar({ onFilter }: FilterBarProps) {
   });
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  // allapot a szuro menure kattintaskor megjeleno elemhez.
+
   const isMenuOpen = Boolean(anchorEl);
+  // igaz, ha a menu nyitva van.
 
   const handleMenuOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
+    // A menu nyitasa az aktualis celzott elem alapjan.
   };
 
   const handleMenuClose = () => {
     setAnchorEl(null);
+    // A menu bezarasa.
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    // A bemeneti mezok neve es erteke.
+
     setFilters((prev) => ({ ...prev, [name]: value }));
+    // Az aktualis szuro allapot frissitese.
   };
 
   const handleFilter = () => {
@@ -37,7 +47,9 @@ function FilterBar({ onFilter }: FilterBarProps) {
       startPlace: filters.startPlace || undefined,
       maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,
     });
+
     handleMenuClose();
+    // a szuro alkalmazasa utan bezarjuk a menut.
   };
 
   return (

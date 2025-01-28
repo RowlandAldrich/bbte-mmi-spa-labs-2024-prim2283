@@ -6,23 +6,20 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useDeleteParticipantFromTour } from '../hooks/useParticipants';
 import { hasRole } from '../util/utilFunctions';
-
-interface ParticipantProps {
-  id: number;
-  participantName: string;
-  age: number;
-  tourId: number;
-}
+import { ParticipantProps } from '../interface/Participant';
 
 function ParticipantCard({ id, participantName, age, tourId }: ParticipantProps) {
   const { t } = useTranslation();
-  const { user } = useAuth();
-  const deleteParticipantMutation = useDeleteParticipantFromTour(tourId);
+  const { user } = useAuth(); // az aktualis felhasznaloi adatok lekerese az authentikacios contextbol.
+  const deleteParticipantMutation = useDeleteParticipantFromTour(tourId); // mutacio letrehozasa a resztvevo torlesehez.
 
   const handleDelete = () => {
     deleteParticipantMutation.mutate(id, {
+      // torles
       onSuccess: () => {},
-      onError: () => {},
+      onError: () => {
+        console.log('Error in deleting participant');
+      },
     });
   };
 

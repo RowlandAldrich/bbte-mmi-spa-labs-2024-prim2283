@@ -10,16 +10,22 @@ import { useAuth } from '../context/AuthContext';
 import { hasRole } from '../util/utilFunctions';
 
 function TourDetails() {
-  const { id } = useParams<{ id: string }>();
-  const { data: tour, isLoading, isError } = useTour(Number(id));
+  const { id } = useParams<{ id: string }>(); // Az URL-bol lekeri az id parametert.
+
+  const { data: tour, isLoading, isError } = useTour(Number(id)); // Hook a tura adataihoz es azok betoltesi allapotahoz.
+
   const {
     data: participants,
     isLoading: isParticipantsLoading,
     isError: isParticipantsError,
-  } = useGetParticipantsByTour(Number(id));
-  const deleteTourMutation = useDeleteTour();
-  const navigate = useNavigate();
-  const { user } = useAuth();
+  } = useGetParticipantsByTour(Number(id)); // Hook a resztvevok lekeresehez es azok betoltesi allapotahoz.
+
+  const deleteTourMutation = useDeleteTour(); // Hook a tura torlesehez.
+
+  const navigate = useNavigate(); // Hook az oldalvaltas kezelesere.
+
+  const { user } = useAuth(); // Az authentikacios contextbol a felhasznaloi adatok lekerese.
+
   const { t } = useTranslation();
 
   const handleDelete = () => {
@@ -89,6 +95,7 @@ function TourDetails() {
         </Box>
       )}
       {renderParticipants()}
+      {/* resztvevok megjelenitese */}
     </Box>
   );
 }

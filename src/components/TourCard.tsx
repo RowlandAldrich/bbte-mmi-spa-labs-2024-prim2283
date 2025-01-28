@@ -27,17 +27,7 @@ import { useTourLikes, useLikeTour, useDislikeTour } from '../hooks/useLikes';
 import '../style/TourCard.css';
 import { hasRole } from '../util/utilFunctions';
 import { useAuth } from '../context/AuthContext';
-
-interface TourCardProps {
-  id: number;
-  name: string;
-  startPlace?: string;
-  endPlace?: string;
-  startTime?: string;
-  price: number;
-  detailed?: boolean;
-  onClick: () => void;
-}
+import { TourCardProps } from '../interface/Tour';
 
 function TourCard({
   id,
